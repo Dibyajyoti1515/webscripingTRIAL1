@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>🎁 Gift Agent Socket Test</title>
+</head>
+
+<body>
+    <h2>🧪 Gift Agent Live Test</h2>
+
+    <input id="username" placeholder="Enter Instagram username" />
+    <button onclick="start()">Start Agent</button>
+
+    <pre id="log"></pre>
+
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+    <script>
+        const logBox = document.getElementById("log");
+        const socket = io("http://localhost:3000");
+
+        let requestId = null;
+
+        function log(msg) {
+            logBox.textContent += msg + "\n";
+            console.log(msg);
+        }
+
+        socket.on("connect", () => {
+            log("🟢 Connected: " + socket.id);
+        });
+
+        socket.on("progress", data => {
+            log("📡 PROGRESS → " + JSON.stringify(data));
+        });
+
+        socket.on("completed", data => {
+            log("✅ COMPLETED → " + JSON.stringify(data));
+        });
+
+        socket.on("error", err => {
+            log("❌ ERROR → " + JSON.stringify(err));
+        });
+
+        function generateId() {
+            return "req-" + Math.random().toString(36).substring(2, 10);
+        }
+
+        async function start() {
+            const username = document.getElementById("username").value.trim();
+
+            if (!username) {
+                alert("Please enter username");
+                return;
+            }
+
+            requestId = generateId();
+
+            // Register socket
+            socket.emit("register", requestId);
+            log("🧷 Registered requestId: " + requestId);
+
+            // Call backend API
+            const url = `http://localhost:3000/api/insta?username=${username}&requestId=${requestId}`;
+            log("🚀 Calling API → " + url);
+
+            try {
+                const res = await fetch(url);
+                const data = await res.json();
+                log("📦 API Response → " + JSON.stringify(data));
+            } catch (err) {
+                log("❌ API Call failed → " + err.message);
+            }
+        }
+    </script>
+</body>
+
+</html>

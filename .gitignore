@@ -1,61 +1,34 @@
-# ========================
-# Node.js
-# ========================
+
 node_modules/
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 
-# ========================
-# Environment Variables
-# ========================
 .env
+.pem
 
-# ========================
-# Puppeteer / Browser Profiles
-# (VERY IMPORTANT - contains login session & cookies)
-# ========================
 ig-profile/
 chrome-profile/
 user-data/
 puppeteer-profile/
 
-# ========================
-# Build / Cache
-# ========================
 dist/
 build/
 .cache/
 .tmp/
 
-# ========================
-# OS Files
-# ========================
 .DS_Store
 Thumbs.db
 
-# ========================
-# IDE / Editor
-# ========================
 .vscode/
 .idea/
 *.swp
 
-# ========================
-# Logs
-# ========================
 logs/
 *.log
 
-# ========================
-# Test / Temp Files
-# ========================
 coverage/
 temp/
 tmp/
 
-# ========================
-# JSON Dumps (optional)
-# ========================
-graphql-dump.json
-debug.json
+aiml_key.pem
